@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Productos de Belleza</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fce4ec;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #e91e63;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+    .productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .producto {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+      text-align: center;
+      padding: 15px;
+      transition: transform 0.2s;
+    }
+    .producto:hover {
+      transform: scale(1.03);
+    }
+    .producto img {
+      max-width: 100%;
+      height: 180px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+    .producto h3 {
+      margin: 10px 0 5px;
+    }
+    .producto p {
+      margin: 5px 0;
+      color: #555;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 15px;
+      background: #e91e63;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: #ad1457;
+    }
+
+    .modal {
+      display: none; 
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background: rgba(0,0,0,0.6);
+    }
+    .modal-content {
+      background: #fff;
+      margin: 10% auto;
+      padding: 20px;
+      border-radius: 10px;
+      width: 80%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+    .close {
+      color: #aaa;
+      float: right;
+      font-size: 22px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .close:hover {
+      color: #e91e63;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Tienda de Belleza carla</h1>
+    <p>Descubre nuestros mejores productos</p>
+  </header>
+
+  <section class="productos">
+    <div class="producto">
+      <img src="https://m.media-amazon.com/images/I/918ncBJg9DL.jpg" alt="Labial">
+      <h3>Labial Mate</h3>
+      <p>$120 MXN</p>
+      <button class="btn" onclick="mostrarDetalles('Labial Mate','Labial de larga duración con acabado mate en varios tonos.')">Ver detalles</button>
+    </div>
+    <div class="producto">
+      <img src="https://e00-elmundo.uecdn.es/assets/multimedia/imagenes/2022/12/01/16698962960990.jpg" alt="Base de maquillaje">
+      <h3>Base de Maquillaje</h3>
+      <p>$250 MXN</p>
+      <button class="btn" onclick="mostrarDetalles('Base de Maquillaje','Base ligera que cubre imperfecciones y unifica el tono de piel.')">Ver detalles</button>
+    </div>
+    <div class="producto">
+      <img src="https://s13emagst.akamaized.net/products/49267/49266423/images/res_450a2d8480bb526ad940f611fc90ce86.jpg" alt="Rímel">
+      <h3>Rímel Volumen</h3>
+      <p>$150 MXN</p>
+      <button class="btn" onclick="mostrarDetalles('Rímel Volumen','Rímel que aporta volumen y definición a tus pestañas.')">Ver detalles</button>
+    </div>
+    <div class="producto">
+      <img src="https://tse4.mm.bing.net/th/id/OIP.EF8Tk9YSIntf1WcB76mBsQHaHa?pid=Api&P=0&h=180" alt="Sombras">
+      <h3>Paleta de Sombras</h3>
+      <p>$300 MXN</p>
+      <button class="btn" onclick="mostrarDetalles('Paleta de Sombras','Paleta con 12 tonos altamente pigmentados, mate y brillosos.')">Ver detalles</button>
+    </div>
+    <div class="producto">
+      <img src="https://camobluufragrance.com/wp-content/uploads/2020/06/Coach-Floral-Perfume-by-Coach.jpg" alt="Perfume">
+      <h3>Perfume Floral</h3>
+      <p>$450 MXN</p>
+      <button class="btn" onclick="mostrarDetalles('Perfume Floral','Fragancia fresca con notas florales, ideal para uso diario.')">Ver detalles</button>
+    </div>
+    <div class="producto">
+      <img src="https://e00-telva.uecdn.es/assets/multimedia/imagenes/2022/03/09/16468624859294.jpg" alt="Crema Facial">
+      <h3>Crema Facial</h3>
+      <p>$180 MXN</p>
+      <button class="btn" onclick="mostrarDetalles('Crema Facial','Crema hidratante para mantener tu piel suave y saludable.')">Ver detalles</button>
+    </div>
+    <div class="producto">
+      <img src="https://www.somosmamas.com.ar/wp-content/uploads/2018/06/esmalte-de-unas-crema.jpg" alt="Esmalte">
+      <h3>Esmalte de Uñas</h3>
+      <p>$60 MXN</p>
+      <button class="btn" onclick="mostrarDetalles('Esmalte de Uñas','Esmalte de larga duración disponible en colores vibrantes.')">Ver detalles</button>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div id="miModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="cerrarModal()">&times;</span>
+      <h2 id="modalTitulo"></h2>
+      <p id="modalDescripcion"></p>
+    </div>
+  </div>
+
+  <script>
+    function mostrarDetalles(titulo, descripcion) {
+      document.getElementById("modalTitulo").innerText = titulo;
+      document.getElementById("modalDescripcion").innerText = descripcion;
+      document.getElementById("miModal").style.display = "block";
+    }
+
+    function cerrarModal() {
+      document.getElementById("miModal").style.display = "none";
+    }
+
+    window.onclick = function(event) {
+      const modal = document.getElementById("miModal");
+      if (event.target == modal) {
+        modal.style.display = "none";
+      }
+    }
+  </script>
+</body>
+</html>
+
